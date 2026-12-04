@@ -1,16 +1,5 @@
 [
   {
-    "nome": "RUBÃO & Banda - ESPECIAL FLASHBACK",
-    "inicio": "2026-12-02T21:00",
-    "local": "",
-    "cidade": "Ribeirão Preto",
-    "url": "https://www.sympla.com.br/evento/rubao-banda-especial-flashback/3659914",
-    "imagem": "https://images.sympla.com.br/6afde3e8b65eb-xs.jpg",
-    "fonte": "sympla",
-    "tipo": "festa",
-    "link": "https://www.sympla.com.br/evento/rubao-banda-especial-flashback/3659914?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=rubao-banda-especial-flashback&utm_term=ribeirao-preto"
-  },
-  {
     "nome": "Kombuca Disco - Noite de Flashback",
     "inicio": "2026-12-04T18:00",
     "local": "",
@@ -22,6 +11,17 @@
     "link": "https://www.sympla.com.br/evento/kombuca-disco-noite-de-flashback/3647132?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=kombuca-disco-noite-de-flashback&utm_term=sao-paulo"
   },
   {
+    "nome": "Sampa Sessions | Hard Rock Night: Especial Anos 80 com Banda Cinner",
+    "inicio": "2026-12-04T20:00",
+    "local": "",
+    "cidade": "Cotia",
+    "url": "https://www.sympla.com.br/evento/sampa-sessions-hard-rock-night-especial-anos-80-com-banda-cinner/3672849",
+    "imagem": "https://images.sympla.com.br/6aaf39b659c29-xs.png",
+    "fonte": "sympla",
+    "tipo": "festa",
+    "link": "https://www.sympla.com.br/evento/sampa-sessions-hard-rock-night-especial-anos-80-com-banda-cinner/3672849?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=sampa-sessions-hard-rock-night-especial-&utm_term=cotia"
+  },
+  {
     "nome": "NATAL SANGRENTO: 80s NIGHT",
     "inicio": "2026-12-04T22:00",
     "local": "",
@@ -31,6 +31,17 @@
     "fonte": "sympla",
     "tipo": "festa",
     "link": "https://www.sympla.com.br/evento/natal-sangrento-80s-night/3659999?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=natal-sangrento-80s-night&utm_term=campinas"
+  },
+  {
+    "nome": "THE SEASONS: SPECIAL NIGHT ANOS 2000",
+    "inicio": "2026-12-04T22:00",
+    "local": "",
+    "cidade": "São Bernardo do Campo",
+    "url": "https://www.sympla.com.br/evento/the-seasons-special-night-anos-2000/3673509",
+    "imagem": "https://images.sympla.com.br/6b1027f97f01c-xs.jpg",
+    "fonte": "sympla",
+    "tipo": "festa",
+    "link": "https://www.sympla.com.br/evento/the-seasons-special-night-anos-2000/3673509?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=the-seasons-special-night-anos-2000&utm_term=sao-bernardo-do-campo"
   },
   {
     "nome": "NOSTALGIA ANOS 2000 OPEN BAR R$49,99",
@@ -77,6 +88,28 @@
     "link": "https://www.sympla.com.br/evento/franz-schubert-legacy-80s-90s-2000s/3616495?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=franz-schubert-legacy-80s-90s-2000s&utm_term=sao-paulo"
   },
   {
+    "nome": "Flashback do Cadillac",
+    "inicio": "2026-12-05T21:30",
+    "local": "",
+    "cidade": "Santos",
+    "url": "https://www.sympla.com.br/evento/flashback-do-cadillac/3674822",
+    "imagem": "https://images.sympla.com.br/5f282a0c6a2d9.png",
+    "fonte": "sympla",
+    "tipo": "festa",
+    "link": "https://www.sympla.com.br/evento/flashback-do-cadillac/3674822?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=flashback-do-cadillac&utm_term=santos"
+  },
+  {
+    "nome": "Pirata FlashBack * 05.12.26 - 22h * Anos 70/80/90/2000",
+    "inicio": "2026-12-05T22:00",
+    "local": "",
+    "cidade": "São Vicente",
+    "url": "https://www.sympla.com.br/evento/pirata-flashback-05-12-26-22h-anos-70-80-90-2000/3640995",
+    "imagem": "https://images.sympla.com.br/6ae9c08b61a0b-xs.jpg",
+    "fonte": "sympla",
+    "tipo": "festa",
+    "link": "https://www.sympla.com.br/evento/pirata-flashback-05-12-26-22h-anos-70-80-90-2000/3640995?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=pirata-flashback-05-12-26-22h-anos-70-80&utm_term=sao-vicente"
+  },
+  {
     "nome": "Pra Sempre Cringe | São Paulo/SP @ Cine Jóia",
     "inicio": "2026-12-05T22:00",
     "local": "",
@@ -121,15 +154,15 @@
     "link": "https://www.sympla.com.br/evento/tiger-90-matine-o-melhor-dos-anos-90-na-tarantino-cervejaria/3649315?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=tiger-90-matine-o-melhor-dos-anos-90-na-&utm_term=sao-paulo"
   },
   {
-    "nome": "SOIRÉE APRESENTA: SUMMER ELETROHITS ADRIANO PAGANI + DIMY SOLER @ MOTIRÔ | DOMINGO 06.12",
+    "nome": "SOIRÉE: SUMMER ELETROHITS ADRIANO PAGANI + DIMY SOLER @ MOTIRÔ | DOMINGO 06.12",
     "inicio": "2026-12-06T18:00",
     "local": "",
     "cidade": "São Paulo",
-    "url": "https://www.sympla.com.br/evento/soiree-apresenta-summer-eletrohits-adriano-pagani-dimy-soler-motiro-domingo-06-12/3655450",
-    "imagem": "https://images.sympla.com.br/6afe1dc4d74e3-xs.png",
+    "url": "https://www.sympla.com.br/evento/soiree-summer-eletrohits-adriano-pagani-dimy-soler-motiro-domingo-06-12/3655450",
+    "imagem": "https://images.sympla.com.br/6b0f28f8241b1-xs.png",
     "fonte": "sympla",
     "tipo": "festa",
-    "link": "https://www.sympla.com.br/evento/soiree-apresenta-summer-eletrohits-adriano-pagani-dimy-soler-motiro-domingo-06-12/3655450?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=soiree-apresenta-summer-eletrohits-adria&utm_term=sao-paulo"
+    "link": "https://www.sympla.com.br/evento/soiree-summer-eletrohits-adriano-pagani-dimy-soler-motiro-domingo-06-12/3655450?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=soiree-summer-eletrohits-adriano-pagani-&utm_term=sao-paulo"
   },
   {
     "nome": "Flashback 80: Entre Músicas e Memórias - EVENTO BENEFICENTE",
@@ -141,6 +174,17 @@
     "fonte": "sympla",
     "tipo": "festa",
     "link": "https://www.sympla.com.br/evento/flashback-80-entre-musicas-e-memorias-evento-beneficente/3625772?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=flashback-80-entre-musicas-e-memorias-ev&utm_term=itapetininga"
+  },
+  {
+    "nome": "BeeGees Forever \"A Festa Flash Back Mais Esperada do Ano!\"",
+    "inicio": "2026-12-11T21:00",
+    "local": "",
+    "cidade": "Taubaté",
+    "url": "https://www.sympla.com.br/evento/beegees-forever-a-festa-flash-back-mais-esperada-do-ano/3667099",
+    "imagem": "https://images.sympla.com.br/6b07610dc21c0-xs.jpg",
+    "fonte": "sympla",
+    "tipo": "festa",
+    "link": "https://www.sympla.com.br/evento/beegees-forever-a-festa-flash-back-mais-esperada-do-ano/3667099?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=beegees-forever-a-festa-flash-back-mais-&utm_term=taubate"
   },
   {
     "nome": "[festa] 23h: ASTEROID ANOS 90 | Pop Rock Dance",
@@ -247,11 +291,11 @@
     "inicio": "2026-12-18T20:00",
     "local": "",
     "cidade": "São Paulo",
-    "url": "https://www.sympla.com.br/evento/festa-dos-millennials-geracao-mtv-e-summer-eletro-hits-o-melhor-dos-anos-80-90-2000-e-2010/3668447",
+    "url": "https://www.sympla.com.br/evento/festa-dos-millennials-geracao-mtv-e-summer-eletro-hits-o-melhor-dos-anos-80-90-2000-e-2010/3673112",
     "imagem": "https://images.sympla.com.br/6b08e1cc724b2-xs.png",
     "fonte": "sympla",
     "tipo": "festa",
-    "link": "https://www.sympla.com.br/evento/festa-dos-millennials-geracao-mtv-e-summer-eletro-hits-o-melhor-dos-anos-80-90-2000-e-2010/3668447?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=festa-dos-millennials-geracao-mtv-e-summ&utm_term=sao-paulo"
+    "link": "https://www.sympla.com.br/evento/festa-dos-millennials-geracao-mtv-e-summer-eletro-hits-o-melhor-dos-anos-80-90-2000-e-2010/3673112?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=festa-dos-millennials-geracao-mtv-e-summ&utm_term=sao-paulo"
   },
   {
     "nome": "Pra Sempre Cringe | Sorocaba/SP",
@@ -274,17 +318,6 @@
     "fonte": "sympla",
     "tipo": "festa",
     "link": "https://www.sympla.com.br/evento/flash-80s-8-esp-de-natal/3653844?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=flash-80s-8-esp-de-natal&utm_term=sao-paulo"
-  },
-  {
-    "nome": "SUMMER ELETRO BLITZ - Os hits que marcaram o início dos anos 2000!",
-    "inicio": "2026-12-19T20:00",
-    "local": "",
-    "cidade": "São Paulo",
-    "url": "https://www.sympla.com.br/evento/summer-eletro-blitz-os-hits-que-marcaram-o-inicio-dos-anos-2000/3668915",
-    "imagem": "https://images.sympla.com.br/6b09b4663d29c-xs.png",
-    "fonte": "sympla",
-    "tipo": "festa",
-    "link": "https://www.sympla.com.br/evento/summer-eletro-blitz-os-hits-que-marcaram-o-inicio-dos-anos-2000/3668915?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=summer-eletro-blitz-os-hits-que-marcaram&utm_term=sao-paulo"
   },
   {
     "nome": "[show] 20h: SUPERSONIC OASIS COVER BRASIL | + After: Asteroid Anos 2000",
@@ -342,6 +375,17 @@
     "link": "https://www.sympla.com.br/evento/show-dos-alunos-de-volta-aos-anos-80/3644502?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=show-dos-alunos-de-volta-aos-anos-80&utm_term=franco-da-rocha"
   },
   {
+    "nome": "Pra Sempre Cringe | São Vicente/SP",
+    "inicio": "2026-12-25T23:00",
+    "local": "",
+    "cidade": "São Vicente",
+    "url": "https://www.sympla.com.br/evento/pra-sempre-cringe-sao-vicente-sp/3662620",
+    "imagem": "https://images.sympla.com.br/6924b5a34825d-xs.jpg",
+    "fonte": "sympla",
+    "tipo": "festa",
+    "link": "https://www.sympla.com.br/evento/pra-sempre-cringe-sao-vicente-sp/3662620?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=pra-sempre-cringe-sao-vicente-sp&utm_term=sao-vicente"
+  },
+  {
     "nome": "Bullus Remember",
     "inicio": "2026-12-26T21:00",
     "local": "",
@@ -386,6 +430,17 @@
     "link": "https://www.sympla.com.br/evento/geracao-z-anos-2000/3663584?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=geracao-z-anos-2000&utm_term=atibaia"
   },
   {
+    "nome": "Mega Flash Back - primeira do ano",
+    "inicio": "2027-01-16T21:00",
+    "local": "",
+    "cidade": "Jundiaí",
+    "url": "https://www.sympla.com.br/evento/mega-flash-back-primeira-do-ano/3673800",
+    "imagem": "https://images.sympla.com.br/6b1056fa67eb9-xs.jpg",
+    "fonte": "sympla",
+    "tipo": "festa",
+    "link": "https://www.sympla.com.br/evento/mega-flash-back-primeira-do-ano/3673800?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=mega-flash-back-primeira-do-ano&utm_term=jundiai"
+  },
+  {
     "nome": "[festa] 23h: MONSTER NIGHT - Pop Anos 2000, Emo e Metal | Sorocaba/SP",
     "inicio": "2027-01-16T23:00",
     "local": "",
@@ -395,6 +450,17 @@
     "fonte": "sympla",
     "tipo": "festa",
     "link": "https://www.sympla.com.br/evento/festa-23h-monster-night-pop-anos-2000-emo-e-metal-sorocaba-sp/3666936?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=festa-23h-monster-night-pop-anos-2000-em&utm_term=sorocaba"
+  },
+  {
+    "nome": "Pra Sempre Cringe | Santos/SP",
+    "inicio": "2027-01-22T21:00",
+    "local": "",
+    "cidade": "Santos",
+    "url": "https://www.sympla.com.br/evento/pra-sempre-cringe-santos-sp/3674331",
+    "imagem": "https://images.sympla.com.br/68a50249e4ed4-xs.jpg",
+    "fonte": "sympla",
+    "tipo": "festa",
+    "link": "https://www.sympla.com.br/evento/pra-sempre-cringe-santos-sp/3674331?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=pra-sempre-cringe-santos-sp&utm_term=santos"
   },
   {
     "nome": "MONSTER NIGHT - Pop Anos 2000, Emo e Metal | São Paulo/SP",
@@ -439,5 +505,16 @@
     "fonte": "sympla",
     "tipo": "show",
     "link": "https://www.sympla.com.br/evento/nostalgias-2000-a-festa-aquecimento-show-pitbull-rua-augusta-591-vespera-de-feriado/3663930?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=nostalgias-2000-a-festa-aquecimento-show&utm_term=sao-paulo"
+  },
+  {
+    "nome": "Pra Sempre Cringe | Jaú/SP",
+    "inicio": "2027-01-30T21:00",
+    "local": "",
+    "cidade": "Jaú",
+    "url": "https://www.sympla.com.br/evento/pra-sempre-cringe-jau-sp/3674862",
+    "imagem": "https://images.sympla.com.br/68939261e5a89-xs.jpg",
+    "fonte": "sympla",
+    "tipo": "festa",
+    "link": "https://www.sympla.com.br/evento/pra-sempre-cringe-jau-sp/3674862?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=pra-sempre-cringe-jau-sp&utm_term=jau"
   }
 ]
