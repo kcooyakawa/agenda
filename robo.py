@@ -203,12 +203,16 @@ def coleta():
             time.sleep(1)
     hoje = dt.date.today().isoformat()
     vistos, final = set(), []
-    for e in evs + extras() + planilha():
+    urls = set()
+    for e in extras() + planilha() + evs:  # manuais primeiro: têm local preenchido
         k = (re.sub(r"\W", "", e["nome"].lower())[:40], e["inicio"][:10])
+        u = (e.get("url") or "").split("?")[0].rstrip("/")
+        if u and u in urls: continue
         txt = e["nome"] + " " + e["local"]
         ok = e.get("manual") or (TEMA.search(txt) and not FORA.search(txt))
         if e["nome"] and e["inicio"][:10] >= hoje and k not in vistos and ok:
             vistos.add(k); final.append(e)
+            if u: urls.add(u)
     final.sort(key=lambda e: e["inicio"])
     for e in final:
         e["link"] = com_utm(e["url"], slug(e["nome"]), slug(e.get("cidade", "")))
