@@ -185,7 +185,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.rev').forEach(el=>io?io.observe(el):el.classList.add('in'));
 render();
 // altura para o iframe do site
-const manda=()=>{try{parent!==window&&parent.postMessage({ptj:'ptj-agenda-h',h:document.documentElement.scrollHeight},'*')}catch(_){}};
+let ultH=0,agH=0;const manda=()=>{cancelAnimationFrame(agH);agH=requestAnimationFrame(()=>{const h=Math.ceil(document.body.getBoundingClientRect().height);if(Math.abs(h-ultH)<2)return;ultH=h;try{parent!==window&&parent.postMessage({ptj:'ptj-agenda-h',h},'*')}catch(_){}})};
 addEventListener('load',manda);new ResizeObserver(manda).observe(document.body);
 // parallax
 const par=[...document.querySelectorAll('[data-speed]')], calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
