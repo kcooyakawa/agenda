@@ -119,6 +119,7 @@ if(PX&&PX.indexOf("__")!==0){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=fu
 <main class="wrap">
   <div class="mes"><button id="ant" aria-label="Mês anterior">‹</button><h2 id="titulo"></h2><button id="prox" aria-label="Próximo mês">›</button></div>
   <div class="cal" id="cal"></div>
+  <div id="diaPainel" hidden style="margin:14px 0 6px;padding:14px;border:2px solid #ff2e93;border-radius:16px;background:#14141f"></div>
 
   <div class="faixa rev"><div data-speed="0.18"></div><p>A pista não parou nos anos 90. <span>Ela só mudou de endereço.</span></p></div>
   <div class="sec rev"><b></b><h3>PRÓXIMAS FESTAS</h3><hr></div>
@@ -169,8 +170,7 @@ function render(){
   }
   const resto=(ini+dias)%7; if(resto) for(let i=resto;i<7;i++)cal.insertAdjacentHTML("beforeend",'<div class="dia fora"></div>');
   const lista=document.getElementById("lista");lista.innerHTML="";
-  const futuros=evs.filter(e=>{const x=dataDe(e);if(diaSel)return x.getFullYear()===y&&x.getMonth()===m&&x.getDate()===diaSel;return x>=new Date(hoje.toDateString())});
-  if(diaSel){const h=document.createElement("p");h.className="vazio";h.style.cssText="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap";h.innerHTML=`<b>Festas de ${diaSel} de ${MESES[m].toLowerCase()}</b>`;const b=document.createElement("button");b.textContent="Ver todas as datas";b.style.cssText="background:#ff2e93;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer";b.onclick=()=>{diaSel=null;render();manda&&manda()};h.appendChild(b);lista.appendChild(h)}
+  const futuros=evs.filter(e=>{const x=dataDe(e);return x>=new Date(hoje.toDateString())});
   if(!futuros.length)lista.insertAdjacentHTML("beforeend",'<p class="vazio">Nenhuma festa nesta cidade por enquanto.</p>');
   futuros.forEach((e,i)=>{const x=dataDe(e),hora=e.inicio.slice(11,16);
     const a=document.createElement("a");a.className="card";a.href=e.link;a.target="_blank";a.rel="noopener";
@@ -181,10 +181,18 @@ function render(){
       <div class="info">${PIN}<div>${esc(e.local)}${e.local&&e.cidade?"<br>":""}${esc(e.cidade)}</div>${hora?CLK+`<div>${hora}</div>`:""}</div>
       <span class="go">→</span></div>`;
     a.classList.add("rev");a.style.transitionDelay=(i%2)*0.08+"s";a.onclick=ev=>{track(e);if(window.top!==window.self){ev.preventDefault();var w=null;try{w=window.open(e.link,"_blank");if(w)w.opener=null}catch(_){}if(!w){try{window.top.location.href=e.link}catch(_){location.href=e.link}}}};lista.appendChild(a);io&&io.observe(a)});
+  if(typeof painel==='function')painel();
 }
-document.getElementById("ant").onclick=()=>{diaSel=null;ref.setMonth(ref.getMonth()-1);render()};
-document.getElementById("prox").onclick=()=>{diaSel=null;ref.setMonth(ref.getMonth()+1);render()};
-function abreDia(el){diaSel=+el.dataset.d;render();try{manda()}catch(_){}const l=document.getElementById("lista");l.querySelectorAll(".rev").forEach(c=>c.classList.add("in","vis","on"));setTimeout(()=>l.scrollIntoView({behavior:"smooth",block:"start"}),60)}
+document.getElementById("ant").onclick=()=>{diaSel=null;ref.setMonth(ref.getMonth()-1);render();painel()};
+document.getElementById("prox").onclick=()=>{diaSel=null;ref.setMonth(ref.getMonth()+1);render();painel()};
+function abreDia(el){const d=+el.dataset.d;diaSel=diaSel===d?null:d;render();painel();try{manda()}catch(_){}}
+function painel(){const P=document.getElementById("diaPainel");if(!diaSel){P.hidden=true;P.innerHTML="";return}
+  const y=ref.getFullYear(),m=ref.getMonth();const evs=filtrados().filter(e=>{const x=dataDe(e);return x.getFullYear()===y&&x.getMonth()===m&&x.getDate()===diaSel});
+  P.hidden=false;P.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><b style="color:#fff;font-size:16px">${diaSel} de ${MESES[m].toLowerCase()} · ${evs.length} festa${evs.length>1?"s":""}</b><button id="fechaDia" style="background:none;border:1px solid #555;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700">Fechar ✕</button></div>`;
+  evs.forEach(e=>{const a=document.createElement("a");a.href=e.link;a.target="_blank";a.rel="noopener";a.style.cssText="display:block;padding:12px;margin-top:8px;border-radius:12px;background:#1f1f2e;color:#fff;text-decoration:none";
+    a.innerHTML=`<div style="font-weight:800;line-height:1.25">${esc(e.nome)}</div><div style="opacity:.75;font-size:13px;margin-top:4px">${esc(e.cidade)}${e.inicio.slice(11,16)?" · "+e.inicio.slice(11,16):""} · <span style="color:#d4ff3a;font-weight:800">Ingressos →</span></div>`;
+    a.onclick=ev=>{track(e);if(window.top!==window.self){ev.preventDefault();var w=null;try{w=window.open(e.link,"_blank");if(w)w.opener=null}catch(_){}if(!w){try{window.top.location.href=e.link}catch(_){location.href=e.link}}}};P.appendChild(a)});
+  document.getElementById("fechaDia").onclick=()=>{diaSel=null;render();painel();try{manda()}catch(_){}}}
 document.getElementById("cal").addEventListener("click",ev=>{const el=ev.target.closest(".dia[data-d]");if(el){ev.preventDefault();abreDia(el)}});
 document.getElementById("cal").addEventListener("keydown",ev=>{const el=ev.target.closest(".dia[data-d]");if(el&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();abreDia(el)}});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
