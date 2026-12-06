@@ -185,7 +185,8 @@ function render(){
 }
 document.getElementById("ant").onclick=()=>{diaSel=null;ref.setMonth(ref.getMonth()-1);render();painel()};
 document.getElementById("prox").onclick=()=>{diaSel=null;ref.setMonth(ref.getMonth()+1);render();painel()};
-function abreDia(el){const d=+el.dataset.d;diaSel=diaSel===d?null:d;render();painel();try{manda()}catch(_){}}
+function abreLink(e){track(e);var w=null;try{w=window.open(e.link,"_blank");if(w)w.opener=null}catch(_){}if(!w){try{window.top.location.href=e.link}catch(_){location.href=e.link}}}
+function abreDia(el){const d=+el.dataset.d;{const y=ref.getFullYear(),m=ref.getMonth();const so=filtrados().filter(e=>{const x=dataDe(e);return x.getFullYear()===y&&x.getMonth()===m&&x.getDate()===d});if(so.length===1){abreLink(so[0]);return}}diaSel=diaSel===d?null:d;render();painel();try{manda()}catch(_){}}
 function painel(){const P=document.getElementById("diaPainel");if(!diaSel){P.hidden=true;P.innerHTML="";return}
   const y=ref.getFullYear(),m=ref.getMonth();const evs=filtrados().filter(e=>{const x=dataDe(e);return x.getFullYear()===y&&x.getMonth()===m&&x.getDate()===diaSel});
   P.hidden=false;P.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><b style="color:#fff;font-size:16px">${diaSel} de ${MESES[m].toLowerCase()} · ${evs.length} festa${evs.length>1?"s":""}</b><button id="fechaDia" style="background:none;border:1px solid #555;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700">Fechar ✕</button></div>`;
