@@ -44,6 +44,7 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--pink),var(--
 .pills button.on{border-color:var(--pink);color:var(--pink)}
 .rev{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rev.in{opacity:1;transform:none}
+.dia.sel{outline:3px solid #ff2e93;outline-offset:-3px}
 .faixa{position:relative;height:190px;margin:40px 0 0;overflow:hidden;border-radius:18px}
 .faixa div{position:absolute;inset:-35% 0;background:url(img/hero-pista.jpg) center/cover;will-change:transform}
 .faixa::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a10e6,#0a0a1033 60%,#0a0a10aa),linear-gradient(0deg,var(--bg),transparent 50%)}
@@ -152,6 +153,7 @@ cids.slice(0,3).forEach(c=>{const b=document.createElement("button");b.textConte
 const filtrados=()=>EVS.filter(e=>cidade==="todas"||e.cidade===cidade);
 function track(e){var d={festa:e.nome,cidade:e.cidade,origem:SRC,meio:MED};try{window.fbq&&fbq("trackCustom","AgendaClick",d);window.gtag&&gtag("event","agenda_click",Object.assign({link_url:e.link},d))}catch(_){}}
 
+let diaSel=null;
 function render(){
   fb.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.c===cidade));sel.value=cidade;
   const evs=filtrados(),y=ref.getFullYear(),m=ref.getMonth();
@@ -163,12 +165,13 @@ function render(){
   for(let d=1;d<=dias;d++){
     const doDia=evs.filter(e=>{const x=dataDe(e);return x.getFullYear()===y&&x.getMonth()===m&&x.getDate()===d});
     const eh=d===hoje.getDate()&&m===hoje.getMonth()&&y===hoje.getFullYear();
-    cal.insertAdjacentHTML("beforeend",`<div class="dia${eh?" hoje":""}${doDia.length?" tem":""}">${d}${doDia.slice(0,1).map(e=>`<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.nome.length>38?e.nome.slice(0,36)+"…":e.nome)}</a>`).join("")}${doDia.length>1?`<a href="#lista" class="mais">+${doDia.length-1} festa${doDia.length>2?"s":""}</a>`:""}</div>`);
+    cal.insertAdjacentHTML("beforeend",`<div class="dia${eh?" hoje":""}${doDia.length?" tem":""}${diaSel===d?" sel":""}"${doDia.length?` data-d="${d}" role="button" tabindex="0" style="cursor:pointer"`:""}>${d}${doDia.slice(0,1).map(e=>`<a>${esc(e.nome.length>38?e.nome.slice(0,36)+"…":e.nome)}</a>`).join("")}${doDia.length>1?`<a class="mais">+${doDia.length-1} festa${doDia.length>2?"s":""}</a>`:""}</div>`);
   }
   const resto=(ini+dias)%7; if(resto) for(let i=resto;i<7;i++)cal.insertAdjacentHTML("beforeend",'<div class="dia fora"></div>');
   const lista=document.getElementById("lista");lista.innerHTML="";
-  const futuros=evs.filter(e=>dataDe(e)>=new Date(hoje.toDateString()));
-  if(!futuros.length)lista.innerHTML='<p class="vazio">Nenhuma festa nesta cidade por enquanto.</p>';
+  const futuros=evs.filter(e=>{const x=dataDe(e);if(diaSel)return x.getFullYear()===y&&x.getMonth()===m&&x.getDate()===diaSel;return x>=new Date(hoje.toDateString())});
+  if(diaSel){const h=document.createElement("p");h.className="vazio";h.style.cssText="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap";h.innerHTML=`<b>Festas de ${diaSel} de ${MESES[m].toLowerCase()}</b>`;const b=document.createElement("button");b.textContent="Ver todas as datas";b.style.cssText="background:#ff2e93;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer";b.onclick=()=>{diaSel=null;render();manda&&manda()};h.appendChild(b);lista.appendChild(h)}
+  if(!futuros.length)lista.insertAdjacentHTML("beforeend",'<p class="vazio">Nenhuma festa nesta cidade por enquanto.</p>');
   futuros.forEach((e,i)=>{const x=dataDe(e),hora=e.inicio.slice(11,16);
     const a=document.createElement("a");a.className="card";a.href=e.link;a.target="_blank";a.rel="noopener";
     const fb2=["img/globo.jpg","img/fone.jpg"][i%2];
@@ -179,8 +182,11 @@ function render(){
       <span class="go">→</span></div>`;
     a.classList.add("rev");a.style.transitionDelay=(i%2)*0.08+"s";a.onclick=ev=>{track(e);if(window.top!==window.self){ev.preventDefault();var w=null;try{w=window.open(e.link,"_blank");if(w)w.opener=null}catch(_){}if(!w){try{window.top.location.href=e.link}catch(_){location.href=e.link}}}};lista.appendChild(a);io&&io.observe(a)});
 }
-document.getElementById("ant").onclick=()=>{ref.setMonth(ref.getMonth()-1);render()};
-document.getElementById("prox").onclick=()=>{ref.setMonth(ref.getMonth()+1);render()};
+document.getElementById("ant").onclick=()=>{diaSel=null;ref.setMonth(ref.getMonth()-1);render()};
+document.getElementById("prox").onclick=()=>{diaSel=null;ref.setMonth(ref.getMonth()+1);render()};
+function abreDia(el){diaSel=+el.dataset.d;render();try{manda()}catch(_){}const l=document.getElementById("lista");l.querySelectorAll(".rev").forEach(c=>c.classList.add("in","vis","on"));setTimeout(()=>l.scrollIntoView({behavior:"smooth",block:"start"}),60)}
+document.getElementById("cal").addEventListener("click",ev=>{const el=ev.target.closest(".dia[data-d]");if(el){ev.preventDefault();abreDia(el)}});
+document.getElementById("cal").addEventListener("keydown",ev=>{const el=ev.target.closest(".dia[data-d]");if(el&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();abreDia(el)}});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
 document.querySelectorAll('.rev').forEach(el=>io?io.observe(el):el.classList.add('in'));
 render();
