@@ -177,7 +177,7 @@ function render(){
       ${e.tipo&&e.tipo!=="festa"?`<span class="tipo">${esc(e.tipo)}</span>`:""}<h4>${esc(e.nome)}</h4>
       <div class="info">${PIN}<div>${esc(e.local)}${e.local&&e.cidade?"<br>":""}${esc(e.cidade)}</div>${hora?CLK+`<div>${hora}</div>`:""}</div>
       <span class="go">→</span></div>`;
-    a.classList.add("rev");a.style.transitionDelay=(i%2)*0.08+"s";a.onclick=()=>track(e);lista.appendChild(a);io&&io.observe(a)});
+    a.classList.add("rev");a.style.transitionDelay=(i%2)*0.08+"s";a.onclick=ev=>{track(e);if(window.top!==window.self){ev.preventDefault();var w=null;try{w=window.open(e.link,"_blank");if(w)w.opener=null}catch(_){}if(!w){try{window.top.location.href=e.link}catch(_){location.href=e.link}}}};lista.appendChild(a);io&&io.observe(a)});
 }
 document.getElementById("ant").onclick=()=>{ref.setMonth(ref.getMonth()-1);render()};
 document.getElementById("prox").onclick=()=>{ref.setMonth(ref.getMonth()+1);render()};
