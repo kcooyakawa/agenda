@@ -2,7 +2,7 @@
 """
 Robô da Agenda PUMP THE JAM — festas flashback e dance music (SP capital + interior).
 
-Fontes automáticas: Sympla, Eventbrite, Shotgun (dados JSON-LD das páginas de busca).
+Fontes automáticas: Sympla, Eventbrite, Shotgun, Ticket360, Clube do Ingresso (dados JSON-LD das páginas de busca).
 Fonte manual: extras.csv (Toco, kaikans, Energia 97, shows como Double You...).
 Saída: docs/index.html (calendário visual), docs/agenda.json, docs/agenda.ics
 """
@@ -12,7 +12,7 @@ from urllib.parse import quote, urlencode, urlparse, urlunparse, parse_qsl
 import requests
 from bs4 import BeautifulSoup
 
-TERMOS = ["flashback", "anos 90", "anos 80", "anos 2000", "eurodance", "eletrohits", "remember", "kaikan", "double you", "energia 97"]
+TERMOS = ["flashback", "anos 90", "anos 80", "anos 2000", "eurodance", "eletrohits", "remember", "kaikan", "double you", "energia 97", "toco"]
 CIDADES = {  # sympla : eventbrite
     "sao-paulo-sp": "sao-paulo", "campinas-sp": "campinas", "santos-sp": "santos",
     "sao-jose-dos-campos-sp": "sao-jose-dos-campos", "ribeirao-preto-sp": "ribeirao-preto",
@@ -183,6 +183,45 @@ def sympla(page, cidade, termo):
     return out
 
 
+BILHETERIAS = {  # fonte: (páginas de lista/busca, trecho do link de evento)
+    "ticket360": ([f"https://www.ticket360.com.br/busca?q={quote(t)}" for t in ("toco", "flashback", "anos 90", "anos 80", "anos 2000")]
+                  + ["https://www.ticket360.com.br/"], "/evento/"),
+    "clubedoingresso": ([f"https://www.clubedoingresso.com/busca?q={quote(t)}" for t in ("toco", "flashback", "anos 90", "anos 80")]
+                        + ["https://www.clubedoingresso.com/"], "/evento/"),
+}
+
+
+def bilheteria(page, fonte):
+    """Ticket360 / Clube do Ingresso: varre buscas, filtra links pelo tema e lê o JSON-LD de cada evento."""
+    listas, trecho = BILHETERIAS[fonte]
+    alvo, out = [], []
+    for url in listas:
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=45000); page.wait_for_timeout(3000)
+            page.mouse.wheel(0, 6000); page.wait_for_timeout(1500)
+            cards = page.eval_on_selector_all(f'a[href*="{trecho}"]', "els=>els.map(a=>({h:a.href.split('?')[0],t:a.innerText}))")
+        except Exception as e:
+            print(f"  ! {fonte} lista:", e); continue
+        for c in cards:
+            if c["h"] not in alvo and TEMA.search(c["t"] + " " + c["h"].replace("-", " ")):
+                alvo.append(c["h"])
+        time.sleep(2)
+    for href in alvo[:20]:
+        time.sleep(3)
+        try:
+            page.goto(href, wait_until="domcontentloaded", timeout=45000)
+            achou = [norm(e, fonte) for e in jsonld(page.content())]
+            if not achou:  # sem JSON-LD: usa título da página + data no texto
+                txt = page.inner_text("body"); m = re.search(r"(\d{2})/(\d{2})/(\d{4})", txt)
+                if m: achou = [{"nome": page.title().split("|")[0].strip(), "inicio": f"{m[3]}-{m[2]}-{m[1]}T22:00",
+                                "local": "", "cidade": "", "url": href, "imagem": "", "fonte": fonte, "tipo": "festa"}]
+            for ev in achou: ev["url"] = ev["url"] or href; out.append(ev)
+        except Exception as e:
+            print(f"  ! {fonte} evento:", e)
+    print(f"- {fonte}: {len(alvo)} no tema, {len(out)} lidos")
+    return out
+
+
 def coleta():
     evs = []
     from playwright.sync_api import sync_playwright
@@ -196,6 +235,7 @@ def coleta():
                 evs += achou
                 time.sleep(1)
         evs += shotgun(page)
+        for f in BILHETERIAS: evs += bilheteria(page, f)
         nav.close()
     for sym, eb in CIDADES.items():
         for t in TERMOS[:6]:
