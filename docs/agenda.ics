@@ -4,28 +4,21 @@ PRODID:-//PUMP THE JAM//Agenda//PT
 X-WR-CALNAME:Agenda Flashback PUMP THE JAM
 X-WR-TIMEZONE:America/Sao_Paulo
 BEGIN:VEVENT
-UID:ptj-0-20261212T2100@pumpthejam.com.br
-DTSTART;TZID=America/Sao_Paulo:20261212T210000
-SUMMARY:Pra Sempre Cringe · anos 80 90 e 00
-LOCATION:Zoom Music Hall - São Carlos
-URL:https://www.sympla.com.br/evento/pra-sempre-cringe-sao-carlos-sp/3635982?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=pra-sempre-cringe-anos-80-90-e-00&utm_term=sao-carlos
-END:VEVENT
-BEGIN:VEVENT
-UID:ptj-1-20261219T2000@pumpthejam.com.br
+UID:ptj-0-20261219T2000@pumpthejam.com.br
 DTSTART;TZID=America/Sao_Paulo:20261219T200000
 SUMMARY:Toco Dance Club · A Última do Ano · Happy Hour das Antigas
 LOCATION:Audio - São Paulo
 URL:https://www.ticket360.com.br/?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=toco-dance-club-a-ultima-do-ano-happy-ho&utm_term=sao-paulo
 END:VEVENT
 BEGIN:VEVENT
-UID:ptj-2-20270130T2200@pumpthejam.com.br
+UID:ptj-1-20270130T2200@pumpthejam.com.br
 DTSTART;TZID=America/Sao_Paulo:20270130T220000
 SUMMARY:Toco Dance Club · Vila Di Praia
 LOCATION:Vila Di Praia - Atibaia
 URL:https://www.instagram.com/tocodanceclub/?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=toco-dance-club-vila-di-praia&utm_term=atibaia
 END:VEVENT
 BEGIN:VEVENT
-UID:ptj-3-2027013100000@pumpthejam.com.br
+UID:ptj-2-2027013100000@pumpthejam.com.br
 DTSTART;TZID=America/Sao_Paulo:202701310000000
 SUMMARY:Festa da Toco Matinê Para Adultos
 LOCATION:Audio - São Paulo
