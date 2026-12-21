@@ -1,17 +1,5 @@
 [
   {
-    "nome": "Toco Dance Club · A Última do Ano · Happy Hour das Antigas",
-    "inicio": "2026-12-19T20:00",
-    "local": "Audio",
-    "cidade": "São Paulo",
-    "url": "https://www.ticket360.com.br/",
-    "imagem": "",
-    "fonte": "manual",
-    "tipo": "festa",
-    "manual": true,
-    "link": "https://www.ticket360.com.br/?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=toco-dance-club-a-ultima-do-ano-happy-ho&utm_term=sao-paulo"
-  },
-  {
     "nome": "Toco Dance Club · Vila Di Praia",
     "inicio": "2027-01-30T22:00",
     "local": "Vila Di Praia",
@@ -33,5 +21,17 @@
     "fonte": "ticket360",
     "tipo": "festa",
     "link": "https://www.ticket360.com.br/evento/34215/ingressos-para-festa-da-toco-matine-para-adultos?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=festa-da-toco-matine-para-adultos&utm_term=sao-paulo"
+  },
+  {
+    "nome": "Toco Dance Club · Matinê para Adultos · Tears for Fears Experience",
+    "inicio": "2027-01-31T16:00",
+    "local": "Audio",
+    "cidade": "São Paulo",
+    "url": "https://www.ticket360.com.br/",
+    "imagem": "",
+    "fonte": "manual",
+    "tipo": "festa",
+    "manual": true,
+    "link": "https://www.ticket360.com.br/?utm_source=pumpthejam&utm_medium=agenda&utm_campaign=agenda_flashback&utm_content=toco-dance-club-matine-para-adultos-tear&utm_term=sao-paulo"
   }
 ]
